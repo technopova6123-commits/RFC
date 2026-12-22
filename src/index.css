@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rfc-red: #C4161C;
+  --color-rfc-red-dark: #9E1015;
+  --color-rfc-gold: #FFC62E;
+  --color-rfc-gold-dark: #E6AE1A;
+  --color-rfc-cream: #FFF8EE;
+  --color-rfc-cream-soft: #F5E9D6;
+  --color-rfc-brown: #2B1810;
+  --color-rfc-brown-mid: #5A3A2C;
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-rfc-cream);
+    color: var(--color-rfc-brown);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-rfc-cream);
+    color: var(--color-rfc-brown);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth compositor-only animations */
+@keyframes rfc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rfc-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-rfc-rise {
+  animation: rfc-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-rfc-pop {
+  animation: rfc-pop 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.rfc-delay-1 {
+  animation-delay: 80ms;
+}
+
+.rfc-delay-2 {
+  animation-delay: 160ms;
+}
+
+.rfc-delay-3 {
+  animation-delay: 240ms;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-rfc-rise,
+  .animate-rfc-pop,
+  .reveal-section {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
